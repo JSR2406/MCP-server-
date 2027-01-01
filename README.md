@@ -23,7 +23,7 @@ python -m pip install -r requirements.txt
 python servers/multi_service_extended.py
 ```
 
-Follow the [nested README](mcp-multi-service-server/README.md) to configure the desired MCP host. Use test accounts and least-privilege credentials; the advertised integrations can perform external actions and should be reviewed before enabling write permissions.
+Follow the [nested README](mcp-multi-service-server/README.md) to configure the desired MCP host. All adapters now fail closed by default; explicitly scoped reads require operator configuration, while mutation tools and SMTP are disabled. The legacy launcher shares this policy. Use disposable data and least-privilege credentials. The prototype is local stdio only, not a multi-tenant authenticated service. See the nested README for scope configuration and offline tests.
 
 ## Contributing
 
