@@ -15,7 +15,7 @@ import httpx
 
 # Only the registration decorator is stubbed. Real wrapper and policy code run
 # below with synthetic inputs; no MCP host or external account is contacted.
-fake_mcp = types.ModuleType("fastmcp")
+fake_mcp = types.ModuleType("mcp.server.fastmcp")
 
 class FakeMCP:
     def __init__(self, name):
@@ -28,7 +28,7 @@ class FakeMCP:
         return register
 
 fake_mcp.FastMCP = FakeMCP
-sys.modules["fastmcp"] = fake_mcp
+sys.modules["mcp.server.fastmcp"] = fake_mcp
 from servers import policy, email_server, github_server, multi_service_extended, vscode_server, youtube_server
 
 

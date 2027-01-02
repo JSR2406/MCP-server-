@@ -1,5 +1,5 @@
 """Local stdio MCP adapter; default-deny capability policy."""
-from fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP
 import sys
 from pathlib import Path
 
