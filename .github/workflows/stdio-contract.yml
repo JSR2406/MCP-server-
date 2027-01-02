@@ -1,0 +1,27 @@
+name: MCP stdio policy contracts
+on:
+  pull_request:
+    branches: [main, hardening/default-deny-mcp-tools]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-protocol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install declared dependencies
+        working-directory: mcp-multi-service-server
+        run: python -m pip install -r requirements.txt
+      - name: Synthetic policy contracts
+        working-directory: mcp-multi-service-server
+        run: python -m unittest discover -s tests -p test_policy.py -v
+      - name: Genuine MCP stdio discover and invoke
+        working-directory: mcp-multi-service-server
+        run: python -m unittest discover -s tests -p test_stdio_contract.py -v

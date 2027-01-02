@@ -5,7 +5,7 @@ Local **stdio-only** prototype. The MCP host must be trusted to launch the proce
 ## Setup
 
 1. Create and activate a Python 3.11+ virtual environment.
-2. Install: `pip install -r requirements.txt`.
+2. Install: `pip install -r requirements.txt` (official `mcp` SDK; FastMCP from `mcp.server.fastmcp`).
 3. Configure only explicit capabilities below in this project's local `.env` or process environment. Never commit credentials or private data. Process environment takes precedence.
 4. Run the required adapter, for example `python servers/multi_service_extended.py`. The server accepts local stdio only.
 
@@ -30,3 +30,5 @@ The legacy backup launcher now forwards to the same protected server. Mutation t
 Run `python -m unittest discover -s tests -v` from this directory. The policy tests use disposable SQLite/files, synthetic parameters and fake HTTP transports. No provider accounts, credentials, tool execution against real data, or messages are involved.
 
 Provider deployment, MCP host authentication, rate limits/quotas, concurrency and production integration remain unverified. Notion was advertised in an older README but has no active implementation here.
+
+Run `python -m unittest discover -s tests -p test_policy.py -v` and `python -m unittest discover -s tests -p test_stdio_contract.py -v` separately. See [actual protocol verification scope](docs/STDIO_VERIFICATION.md).

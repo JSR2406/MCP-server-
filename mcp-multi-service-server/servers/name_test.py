@@ -1,4 +1,4 @@
-﻿from fastmcp import FastMCP
+﻿from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP(name='TEST_JANMEJAY')
 
@@ -8,4 +8,4 @@ def say_my_name() -> str:
     return '🎉 Hello JANMEJAY SINGH RATHORE! MCP is working! 🎉'
 
 if __name__ == '__main__':
-    mcp.run()
+    mcp.run(transport='stdio')
